@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tijuana Cocina Mexicana — Usaquén, Bogotá</title>
+  <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Merriweather:ital,wght@0,300;0,400;1,300&family=Bebas+Neue&family=Nunito:wght@300;400;600&display=swap" rel="stylesheet"/>
+
+  <style>
+    :root {
+      --clay:      #C0452A;
+      --terracota: #E06030;
+      --gold:      #D4A017;
+      --cream:     #FDF5E9;
+      --dark:      #1C0F05;
+      --mid:       #3D200E;
+      --sand:      #E8D5B0;
+      --smoke:     rgba(255,255,255,0.06);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--dark);
+      font-family: 'Nunito', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE TEXTURE ─────────────────────────── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: .5;
+    }
+
+    /* ── HERO ──────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      background: var(--dark);
+      position: relative;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 70% 50%, rgba(192,69,42,.45) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 80% at 10% 80%, rgba(212,160,23,.25) 0%, transparent 60%),
+        var(--dark);
+    }
+
+    /* decorative arches */
+    .arch {
+      position: absolute;
+      border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+      border: 2px solid rgba(212,160,23,.18);
+    }
+    .arch-1 { width: 520px; height: 320px; bottom: -1px; left: -80px; }
+    .arch-2 { width: 320px; height: 200px; bottom: -1px; left: 60px; border-color: rgba(192,69,42,.25); }
+    .arch-3 { width: 700px; height: 420px; bottom: -1px; right: -200px; border-color: rgba(212,160,23,.12); }
+
+    nav {
+      position: relative; z-index: 10;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 2rem 3rem;
+    }
+
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      color: var(--gold);
+      font-size: 1.1rem;
+      letter-spacing: .2em;
+    }
+
+    .nav-links { display: flex; gap: 2.5rem; }
+    .nav-links a {
+      color: rgba(255,255,255,.5);
+      text-decoration: none;
+      font-size: .8rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      transition: color .3s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    .hero-content {
+      position: relative; z-index: 10;
+      display: flex; flex-direction: column;
+      justify-content: center;
+      padding: 2rem 3rem 0;
+      max-width: 900px;
+    }
+
+    .hero-eyebrow {
+      font-family: 'Bebas Neue', sans-serif;
+      color: var(--terracota);
+      font-size: 1rem;
+      letter-spacing: .35em;
+      margin-bottom: 1rem;
+      animation: fadeUp .8s ease both;
+    }
+
+    .hero-title {
+      font-family: 'Abril Fatface', serif;
+      font-size: clamp(3.5rem, 9vw, 8rem);
+      color: var(--cream);
+      line-height: .95;
+      margin-bottom: 1.5rem;
+      animation: fadeUp .9s .1s ease both;
+    }
+
+    .hero-title span { color: var(--gold); }
+
+    .hero-sub {
+      font-family: 'Merriweather', serif;
+      font-weight: 300;
+      font-style: italic;
+      color: rgba(255,255,255,.55);
+      font-size: 1.05rem;
+      max-width: 480px;
+      line-height: 1.7;
+      animation: fadeUp 1s .2s ease both;
+    }
+
+    .hero-cta {
+      display: inline-flex; align-items: center; gap: .75rem;
+      margin-top: 2.5rem;
+      background: var(--clay);
+      color: var(--cream);
+      padding: 1rem 2.2rem;
+      text-decoration: none;
+      font-weight: 600;
+      letter-spacing: .08em;
+      font-size: .85rem;
+      text-transform: uppercase;
+      border-radius: 2px;
+      transition: background .3s, transform .2s;
+      animation: fadeUp 1s .35s ease both;
+      width: fit-content;
+    }
+    .hero-cta:hover { background: var(--terracota); transform: translateY(-2px); }
+    .hero-cta svg { transition: transform .3s; }
+    .hero-cta:hover svg { transform: translateX(4px); }
+
+    .hero-rating {
+      position: relative; z-index: 10;
+      display: flex; align-items: center; gap: 2.5rem;
+      padding: 2rem 3rem 3.5rem;
+      animation: fadeUp 1s .4s ease both;
+    }
+
+    .rating-number {
+      font-family: 'Abril Fatface', serif;
+      font-size: 4.5rem;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .rating-detail { display: flex; flex-direction: column; gap: .4rem; }
+
+    .stars { color: var(--gold); font-size: 1.2rem; letter-spacing: .1em; }
+
+    .rating-count {
+      color: rgba(255,255,255,.4);
+      font-size: .78rem;
+      letter-spacing: .06em;
+    }
+
+    .rating-divider {
+      width: 1px; height: 60px;
+      background: rgba(255,255,255,.15);
+    }
+
+    .rating-badge {
+      display: flex; flex-direction: column;
+      gap: .25rem;
+    }
+    .rating-badge strong {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem;
+      color: var(--cream);
+      letter-spacing: .05em;
+    }
+    .rating-badge span {
+      color: rgba(255,255,255,.4);
+      font-size: .75rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    /* ── INFO STRIP ────────────────────────────── */
+    .info-strip {
+      background: var(--clay);
+      display: flex; flex-wrap: wrap;
+      gap: 0;
+    }
+
+    .info-item {
+      flex: 1; min-width: 220px;
+      padding: 1.8rem 2.5rem;
+      display: flex; align-items: flex-start; gap: 1rem;
+      border-right: 1px solid rgba(255,255,255,.12);
+      transition: background .3s;
+    }
+    .info-item:last-child { border-right: none; }
+    .info-item:hover { background: rgba(0,0,0,.12); }
+
+    .info-icon {
+      font-size: 1.4rem;
+      margin-top: .1rem;
+      flex-shrink: 0;
+    }
+
+    .info-text label {
+      display: block;
+      font-size: .65rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.5);
+      margin-bottom: .4rem;
+    }
+    .info-text p {
+      color: var(--cream);
+      font-size: .9rem;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    /* ── SECTION TITLES ────────────────────────── */
+    .section { padding: 6rem 3rem; }
+
+    .section-label {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: .85rem;
+      letter-spacing: .35em;
+      color: var(--clay);
+      text-transform: uppercase;
+      margin-bottom: .75rem;
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .section-label::after {
+      content: '';
+      flex: 1; max-width: 80px;
+      height: 1px;
+      background: var(--clay);
+      opacity: .4;
+    }
+
+    .section-title {
+      font-family: 'Abril Fatface', serif;
+      font-size: clamp(2rem, 5vw, 3.8rem);
+      line-height: 1.05;
+      color: var(--mid);
+      margin-bottom: 1rem;
+    }
+
+    /* ── HORARIOS ──────────────────────────────── */
+    .horarios { background: var(--sand); }
+
+    .horarios-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      margin-top: 3rem;
+    }
+
+    .horario-col { display: flex; flex-direction: column; gap: .9rem; }
+
+    .horario-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1rem 1.4rem;
+      background: var(--cream);
+      border-radius: 4px;
+      border-left: 3px solid transparent;
+      transition: border-color .3s, transform .2s;
+    }
+    .horario-row:hover { border-color: var(--clay); transform: translateX(4px); }
+    .horario-row.today { border-color: var(--gold); background: #fffef5; }
+
+    .horario-dia {
+      font-weight: 600;
+      font-size: .9rem;
+      color: var(--mid);
+    }
+    .horario-hora {
+      font-size: .85rem;
+      color: var(--clay);
+      font-weight: 600;
+    }
+    .today-tag {
+      font-size: .62rem;
+      background: var(--gold);
+      color: var(--dark);
+      padding: .15rem .5rem;
+      border-radius: 20px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    .horarios-note {
+      margin-top: 2.5rem;
+      font-family: 'Merriweather', serif;
+      font-style: italic;
+      font-size: .9rem;
+      color: rgba(61,32,14,.55);
+    }
+
+    /* ── ESPECIALIDADES ────────────────────────── */
+    .especialidades-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .plato {
+      background: var(--dark);
+      border-radius: 8px;
+      overflow: hidden;
+      position: relative;
+      min-height: 220px;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 2rem;
+      transition: transform .35s;
+      cursor: default;
+    }
+    .plato:hover { transform: translateY(-6px); }
+
+    .plato-emoji {
+      position: absolute; top: 1.5rem; right: 1.5rem;
+      font-size: 3.5rem;
+      opacity: .85;
+    }
+
+    .plato-gradient {
+      position: absolute; inset: 0;
+    }
+    .plato:nth-child(1) .plato-gradient { background: linear-gradient(135deg, #7B1A0A 0%, #C0452A 100%); }
+    .plato:nth-child(2) .plato-gradient { background: linear-gradient(135deg, #1C3A1C 0%, #2E6B35 100%); }
+    .plato:nth-child(3) .plato-gradient { background: linear-gradient(135deg, #5A2D0C 0%, #A0520F 100%); }
+    .plato:nth-child(4) .plato-gradient { background: linear-gradient(135deg, #0D2A3D 0%, #1A5276 100%); }
+
+    .plato-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,.6) 0%, transparent 60%);
+    }
+
+    .plato-content { position: relative; z-index: 2; }
+
+    .plato-nombre {
+      font-family: 'Abril Fatface', serif;
+      font-size: 1.5rem;
+      color: var(--cream);
+      margin-bottom: .4rem;
+    }
+
+    .plato-desc {
+      font-size: .8rem;
+      color: rgba(255,255,255,.65);
+      line-height: 1.5;
+    }
+
+    .plato-tag {
+      display: inline-block;
+      margin-top: .75rem;
+      background: rgba(255,255,255,.15);
+      color: rgba(255,255,255,.85);
+      font-size: .65rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: .25rem .7rem;
+      border-radius: 20px;
+    }
+
+    /* ── RESEÑAS ───────────────────────────────── */
+    .reseñas { background: var(--mid); }
+    .reseñas .section-title { color: var(--cream); }
+    .reseñas .section-label { color: var(--gold); }
+    .reseñas .section-label::after { background: var(--gold); }
+
+    .reseñas-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .reseña-card {
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 8px;
+      padding: 2rem;
+      transition: background .3s, transform .3s;
+    }
+    .reseña-card:hover { background: rgba(255,255,255,.1); transform: translateY(-4px); }
+
+    .reseña-stars { color: var(--gold); font-size: 1rem; margin-bottom: 1.2rem; }
+
+    .reseña-text {
+      font-family: 'Merriweather', serif;
+      font-style: italic;
+      font-weight: 300;
+      font-size: .88rem;
+      color: rgba(255,255,255,.75);
+      line-height: 1.75;
+      margin-bottom: 1.5rem;
+    }
+
+    .reseña-author {
+      display: flex; align-items: center; gap: .75rem;
+    }
+
+    .reseña-avatar {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: var(--clay);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700;
+      color: var(--cream);
+      font-size: .85rem;
+      flex-shrink: 0;
+    }
+
+    .reseña-name {
+      color: rgba(255,255,255,.5);
+      font-size: .78rem;
+      letter-spacing: .06em;
+    }
+
+    /* ── MAPA & CONTACTO ───────────────────────── */
+    .contacto {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .contacto-info {
+      background: var(--cream);
+      padding: 6rem 3rem;
+    }
+
+    .contacto-details { margin-top: 3rem; display: flex; flex-direction: column; gap: 2rem; }
+
+    .contacto-item { display: flex; gap: 1.2rem; align-items: flex-start; }
+
+    .contacto-ico {
+      width: 44px; height: 44px;
+      background: var(--clay);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .contacto-item-content label {
+      display: block;
+      font-size: .65rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: rgba(28,15,5,.45);
+      margin-bottom: .35rem;
+    }
+    .contacto-item-content p {
+      font-size: .95rem;
+      color: var(--mid);
+      font-weight: 600;
+      line-height: 1.45;
+    }
+
+    .contacto-map {
+      background: #2a1a0e;
+      position: relative;
+      overflow: hidden;
+      min-height: 500px;
+    }
+
+    .contacto-map iframe {
+      width: 100%; height: 100%;
+      border: none;
+      filter: sepia(.5) contrast(1.1);
+    }
+
+    /* ── FOOTER ────────────────────────────────── */
+    footer {
+      background: var(--dark);
+      padding: 3rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .footer-brand {
+      font-family: 'Abril Fatface', serif;
+      font-size: 1.8rem;
+      color: var(--cream);
+    }
+    .footer-brand span { color: var(--gold); }
+
+    .footer-copy {
+      font-size: .75rem;
+      color: rgba(255,255,255,.3);
+      letter-spacing: .06em;
+    }
+
+    .footer-social { display: flex; gap: 1rem; }
+    .footer-social a {
+      width: 38px; height: 38px;
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,.4);
+      font-size: .85rem;
+      text-decoration: none;
+      transition: border-color .3s, color .3s;
+    }
+    .footer-social a:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* ── ANIMATIONS ────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ────────────────────────────── */
+    @media (max-width: 800px) {
+      nav { padding: 1.5rem; }
+      .nav-links { display: none; }
+      .hero-content, .hero-rating { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .section { padding: 4rem 1.5rem; }
+      .horarios-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+      .contacto { grid-template-columns: 1fr; }
+      .contacto-map { min-height: 300px; }
+      .contacto-info { padding: 4rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── HERO ── -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="arch arch-1"></div>
+    <div class="arch arch-2"></div>
+    <div class="arch arch-3"></div>
+
+    <nav>
+      <span class="nav-logo">Tijuana · Bogotá</span>
+      <div class="nav-links">
+        <a href="#especialidades">Menú</a>
+        <a href="#horarios">Horarios</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+    </nav>
+
+    <div class="hero-content">
+      <p class="hero-eyebrow">Cocina Mexicana Auténtica — Usaquén</p>
+      <h1 class="hero-title">Tijuana<br><span>Cocina</span><br>Mexicana</h1>
+      <p class="hero-sub">El sabor de México en el corazón de Bogotá. Sopa Azteca, burritos, margaritas y mucho más.</p>
+      <a class="hero-cta" href="tel:+573208929140">
+        Reservar mesa
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+
+    <div class="hero-rating">
+      <div class="rating-number">4.7</div>
+      <div class="rating-detail">
+        <div class="stars">★★★★★</div>
+        <div class="rating-count">747 reseñas en Google Maps</div>
+      </div>
+      <div class="rating-divider"></div>
+      <div class="rating-badge">
+        <strong>$$</strong>
+        <span>Precio accesible</span>
+      </div>
+      <div class="rating-divider"></div>
+      <div class="rating-badge">
+        <strong>Usaquén</strong>
+        <span>Bogotá, Colombia</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── INFO STRIP ── -->
+  <div class="info-strip">
+    <div class="info-item">
+      <div class="info-icon">📍</div>
+      <div class="info-text">
+        <label>Dirección</label>
+        <p>Cl. 145a #13-21, Usaquén</p>
+      </div>
+    </div>
+    <div class="info-item">
+      <div class="info-icon">📞</div>
+      <div class="info-text">
+        <label>Teléfono</label>
+        <p>+57 320 892 9140</p>
+      </div>
+    </div>
+    <div class="info-item">
+      <div class="info-icon">🕐</div>
+      <div class="info-text">
+        <label>Hoy</label>
+        <p id="hoy-horario">Cargando…</p>
+      </div>
+    </div>
+    <div class="info-item">
+      <div class="info-icon">🌶️</div>
+      <div class="info-text">
+        <label>Tipo de cocina</label>
+        <p>Mexicana auténtica</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── ESPECIALIDADES ── -->
+  <section class="section especialidades" id="especialidades">
+    <div class="section-label">Lo más pedido</div>
+    <h2 class="section-title reveal">Nuestras<br>Especialidades</h2>
+    <div class="especialidades-grid">
+      <div class="plato reveal">
+        <div class="plato-gradient"></div>
+        <div class="plato-overlay"></div>
+        <div class="plato-emoji">🍲</div>
+        <div class="plato-content">
+          <div class="plato-nombre">Sopa Azteca</div>
+          <div class="plato-desc">Nuestra joya de la casa. Un caldo profundo con chile pasilla, tortilla crujiente y crema.</div>
+          <span class="plato-tag">⭐ La más recomendada</span>
+        </div>
+      </div>
+      <div class="plato reveal">
+        <div class="plato-gradient"></div>
+        <div class="plato-overlay"></div>
+        <div class="plato-emoji">🌯</div>
+        <div class="plato-content">
+          <div class="plato-nombre">Burritos</div>
+          <div class="plato-desc">Rellenos generosos con carne jugosa, frijoles, queso fundido y salsas artesanales.</div>
+          <span class="plato-tag">Porción generosa</span>
+        </div>
+      </div>
+      <div class="plato reveal">
+        <div class="plato-gradient"></div>
+        <div class="plato-overlay"></div>
+        <div class="plato-emoji">🌮</div>
+        <div class="plato-content">
+          <div class="plato-nombre">Tacos</div>
+          <div class="plato-desc">Tortillas de maíz con rellenos tradicionales, cebolla morada, cilantro y salsa verde.</div>
+          <span class="plato-tag">Favorito del local</span>
+        </div>
+      </div>
+      <div class="plato reveal">
+        <div class="plato-gradient"></div>
+        <div class="plato-overlay"></div>
+        <div class="plato-emoji">🍹</div>
+        <div class="plato-content">
+          <div class="plato-nombre">Margaritas</div>
+          <div class="plato-desc">Coctelería clásica mexicana: frescas, equilibradas y perfectas para acompañar cualquier plato.</div>
+          <span class="plato-tag">Muy bien valoradas</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── HORARIOS ── -->
+  <section class="section horarios" id="horarios">
+    <div class="section-label">Cuándo visitarnos</div>
+    <h2 class="section-title reveal">Horarios<br>de Atención</h2>
+    <div class="horarios-grid">
+      <div class="horario-col reveal">
+        <div class="horario-row" id="h-lun"><span class="horario-dia">Lunes</span><span class="horario-hora">10:00 am – 8:00 pm</span></div>
+        <div class="horario-row" id="h-mar"><span class="horario-dia">Martes</span><span class="horario-hora">10:00 am – 8:00 pm</span></div>
+        <div class="horario-row" id="h-mie"><span class="horario-dia">Miércoles</span><span class="horario-hora">10:00 am – 8:00 pm</span></div>
+        <div class="horario-row" id="h-jue"><span class="horario-dia">Jueves</span><span class="horario-hora">10:00 am – 9:00 pm</span></div>
+      </div>
+      <div class="horario-col reveal">
+        <div class="horario-row" id="h-vie"><span class="horario-dia">Viernes</span><span class="horario-hora">10:00 am – 9:00 pm</span></div>
+        <div class="horario-row" id="h-sab"><span class="horario-dia">Sábado</span><span class="horario-hora">10:00 am – 9:00 pm</span></div>
+        <div class="horario-row" id="h-dom"><span class="horario-dia">Domingo</span><span class="horario-hora">10:00 am – 5:00 pm</span></div>
+      </div>
+    </div>
+    <p class="horarios-note reveal">* Los horarios pueden variar en festivos. Te recomendamos llamar antes de visitarnos.</p>
+  </section>
+
+  <!-- ── RESEÑAS ── -->
+  <section class="section reseñas" id="reseñas">
+    <div class="section-label">Lo que dicen nuestros clientes</div>
+    <h2 class="section-title reveal">Reseñas<br>Google Maps</h2>
+    <div class="reseñas-grid">
+      <div class="reseña-card reveal">
+        <div class="reseña-stars">★★★★★</div>
+        <p class="reseña-text">"La mejor comida mexicana que he probado en la ciudad. La Sopa Azteca es excelente. Las porciones son un poco generosas — te recomiendo el tamaño normal."</p>
+        <div class="reseña-author">
+          <div class="reseña-avatar">V</div>
+          <span class="reseña-name">Visitante · Google Maps</span>
+        </div>
+      </div>
+      <div class="reseña-card reveal">
+        <div class="reseña-stars">★★★★★</div>
+        <p class="reseña-text">"Excelente atención y comida deliciosa. Disfruté mucho comer aquí. Todo el equipo muy amable y atento durante toda la visita."</p>
+        <div class="reseña-author">
+          <div class="reseña-avatar">C</div>
+          <span class="reseña-name">Cliente · Google Maps</span>
+        </div>
+      </div>
+      <div class="reseña-card reveal">
+        <div class="reseña-stars">★★★★☆</div>
+        <p class="reseña-text">"La Sopa Azteca me la recomendaron y es excelente. También probé las margaritas. Muy buenas. El burrito estaba rico, aunque usan bastante queso. La salsa también está buena."</p>
+        <div class="reseña-author">
+          <div class="reseña-avatar">R</div>
+          <span class="reseña-name">Reseñador · Google Maps</span>
+        </div>
+      </div>
+      <div class="reseña-card reveal">
+        <div class="reseña-stars">★★★★★</div>
+        <p class="reseña-text">"Probé ambas sopas. Deliciosas. El resto de la comida también excelente. El servicio fue rápido y atento. ¡Y las margaritas! Muy buenas también."</p>
+        <div class="reseña-author">
+          <div class="reseña-avatar">M</div>
+          <span class="reseña-name">Cliente · Google Maps</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CONTACTO ── -->
+  <section class="contacto" id="contacto">
+    <div class="contacto-info">
+      <div class="section-label">Encuéntranos</div>
+      <h2 class="section-title reveal">Visítanos<br>en Usaquén</h2>
+      <div class="contacto-details">
+        <div class="contacto-item reveal">
+          <div class="contacto-ico">📍</div>
+          <div class="contacto-item-content">
+            <label>Dirección</label>
+            <p>Cl. 145a #13-21<br>Usaquén, Bogotá, Colombia</p>
+          </div>
+        </div>
+        <div class="contacto-item reveal">
+          <div class="contacto-ico">📞</div>
+          <div class="contacto-item-content">
+            <label>Teléfono</label>
+            <p><a href="tel:+573208929140" style="color:var(--clay);text-decoration:none">+57 320 892 9140</a></p>
+          </div>
+        </div>
+        <div class="contacto-item reveal">
+          <div class="contacto-ico">⏰</div>
+          <div class="contacto-item-content">
+            <label>Horario general</label>
+            <p>Lun–Mié: 10am – 8pm<br>Jue–Sáb: 10am – 9pm<br>Dom: 10am – 5pm</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="contacto-map">
+      <iframe
+        loading="lazy"
+        allowfullscreen
+        referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d997.0741!2d-74.0406298!3d4.7257469!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e3f8528c5a0876f%3A0xc05ffa62cb8139b1!2sTijuana%20Cocina%20Mexicana!5e0!3m2!1ses!2sco!4v1680000000000">
+      </iframe>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <div class="footer-brand">Tijuana <span>·</span> Cocina</div>
+    <span class="footer-copy">© 2026 Tijuana Cocina Mexicana · Usaquén, Bogotá</span>
+    <div class="footer-social">
+      <a href="#" title="Instagram">✦</a>
+      <a href="tel:+573208929140" title="Llamar">☎</a>
+      <a href="https://maps.google.com/?cid=13862073480297658801" target="_blank" title="Ver en Maps">⊕</a>
+    </div>
+  </footer>
+
+  <script>
+    // ── Reveal on scroll
+    const reveals = document.querySelectorAll('.reveal');
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => obs.observe(el));
+
+    // ── Highlight today's row & fill strip
+    const today = new Date().getDay(); // 0=Sun
+    const ids = ['h-dom','h-lun','h-mar','h-mie','h-jue','h-vie','h-sab'];
+    const horas = ['10:00 am – 5:00 pm','10:00 am – 8:00 pm','10:00 am – 8:00 pm','10:00 am – 8:00 pm','10:00 am – 9:00 pm','10:00 am – 9:00 pm','10:00 am – 9:00 pm'];
+    const row = document.getElementById(ids[today]);
+    if (row) {
+      row.classList.add('today');
+      const tag = document.createElement('span');
+      tag.className = 'today-tag'; tag.textContent = 'Hoy';
+      row.appendChild(tag);
+    }
+    const stripHoy = document.getElementById('hoy-horario');
+    if (stripHoy) stripHoy.textContent = horas[today];
+  </script>
+</body>
+</html>
